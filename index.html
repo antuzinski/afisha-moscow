@@ -43,26 +43,36 @@ function scrollSection(){
  else if(location.hash==='#bars')$('sections').scrollIntoView?.()
 }
 window.onhashchange=()=>{if(bars!==['#bars','#deals'].includes(location.hash))clearFilters();sectionChanged();scrollSection()}
+const clubMenus=[['km','Мясницкая, 16'],['pyt','Пятницкая, 82/34с1'],['pav','Садовническая набережная, 75'],['olimp','Олимпийский проспект, 14']]
+const ramenSources=['ramen','ten','ramenclub']
+function dealRows(){
+ const rows=allData.deals||[]
+ return rows.some(x=>x.source==='ramenclub')?rows:[...rows,{source:'ramenclub',name:'Рамен-Клаб',title:'Меню',detail:'Ramen Club Рамен Клаб',address:clubMenus.flat().join(' '),menuOnly:true}]
+}
 function setupDeals(){
  const list=$('dealVenue'),prev=list.value
  list.replaceChildren(new Option('Все заведения',''),new Option('Все раменные','ramen-all'))
- for(const d of new Map((allData.deals||[]).map(d=>[d.source,d])).values())list.add(new Option(d.name,d.source))
+ for(const d of new Map(dealRows().map(d=>[d.source,d])).values())list.add(new Option(d.name,d.source))
  list.value=prev||''
  showDeals()
 }
 function showDeals(){
  const venue=$('dealVenue').value,kind=$('dealType').value,q=$('dealSearch').value.toLowerCase().trim()
  const open=new Set(Array.from($('offers').querySelectorAll?.('details[open]')||[],x=>x.dataset.key))
- const cards=(allData.deals||[]).filter(d=>(!venue||venue===d.source||venue==='ramen-all'&&['ramen','ten'].includes(d.source))&&(!kind||d.kind===kind)&&(!q||[d.title,d.detail,d.name,d.address,d.source==='mitzva'?'митцва':''].join(' ').toLowerCase().includes(q)))
+ const cards=dealRows().filter(d=>(!venue||venue===d.source||venue==='ramen-all'&&ramenSources.includes(d.source))&&(!kind||d.kind===kind)&&(!q||[d.title,d.detail,d.name,d.address,d.source==='mitzva'?'митцва':''].join(' ').toLowerCase().includes(q)))
  cards.sort((a,b)=>['Скидки','Подарки','Спеццены','Бонусы'].indexOf(a.kind)-['Скидки','Подарки','Спеццены','Бонусы'].indexOf(b.kind))
- const ramen=cards.filter(d=>['ramen','ten'].includes(d.source))
+ const ramen=cards.filter(d=>ramenSources.includes(d.source))
  $('offers').innerHTML=cards.map(d=>{
  if(ramen.includes(d)){
   if(d!==ramen[0])return ''
   const cover=ramen.find(x=>x.photo?.startsWith('https://'))
   const hero=cover?'<div class="picture"><img loading="lazy" src="'+esc(cover.photo)+'" alt="" onerror="this.parentElement.hidden=true"></div>':''
-  const groups=[...new Set(ramen.map(x=>x.source))].map(source=>{
+  const groups=ramenSources.filter(source=>ramen.some(x=>x.source===source)).map(source=>{
    const items=ramen.filter(x=>x.source===source),venueDeal=items[0],key='group-'+source
+   if(venueDeal.menuOnly){
+    const links=clubMenus.map(([slug,address])=>'<a target="_blank" rel="noopener" href="https://ramenclub.ru/'+slug+'">'+address+' ↗</a>').join('')
+    return '<div class="ramen-group"><details data-key="'+key+'" '+(open.has(key)||venue===source?'open':'')+'><summary>Рамен-Клаб<span>4 адреса</span></summary><p>Подтверждённых акций пока нет. Выберите адрес, чтобы открыть меню.</p>'+links+'</details><p class="preview">Меню четырёх лапшичных · пока без акций</p></div>'
+   }
    const preview=items.slice(0,2).map(x=>esc(x.title)).join(' · ')
    const offers=items.map(x=>'<h4>'+esc(x.title)+'</h4><p>'+esc(x.detail)+'</p>').join('')
    const checked=new Date(venueDeal.checked*1000).toLocaleString('ru',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',timeZone:'Europe/Moscow'})

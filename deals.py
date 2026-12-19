@@ -6,6 +6,7 @@ from server import get, BeautifulSoup, clean
 from urllib.parse import urljoin
 
 sources={
+    'ramenclub':('Рамен-Клаб','https://ramenclub.ru/','Мясницкая, 16 · Пятницкая, 82/34с1 · Садовническая набережная, 75 · Олимпийский проспект, 14'),
     'ramen':('RA’MEN','https://ramen.moscow/#stocks','Мясницкая, 11 · Пятницкая, 45 · Цветной бульвар, 21с7 · Бауманская, 56/17 · Большая Серпуховская, 23 · 4-й Сыромятнический пер., 1с3'),
     'mitzva':('Mitzva Bar · Мицва Бар','https://mitzva.bar/mitzva-loyalty/','Пятницкая, 3/4с1 · Новокузнецкая, Третьяковская'),
     'ten':('Ramen Ten','https://www.ramenten.ru/','Покровка, 4с1 · Сущёвская, 27с2'),
@@ -26,7 +27,16 @@ def parse(key,raw):
         items.append(dict(source=key,name=name,address=address,url=url,title=clean(title),
                           kind=kind,detail=clean(detail),photo=urljoin(url,photo) if photo else '',
                           checked=int(time.time())))
-    if key=='ramen':
+    if key=='ramenclub':
+        if 'Рамен-Клаб' not in t:raise ValueError('Unexpected restaurant page')
+        for card in s.select('.t-card__col, .t-item, article'):
+            title=card.select_one('.t-card__title,h2,h3')
+            detail=text(card)
+            if not title or not re.search(r'скидк|в подарок|бесплатно|кешбэк',detail,re.I):continue
+            if re.search(r'\d{1,2}[./]\d{1,2}|\d{1,2} (?:янв|фев|мар|апр|мая|июн|июл|авг|сен|окт|ноя|дек)',detail,re.I):continue
+            kind='Скидки' if 'скидк' in detail.lower() else 'Бонусы' if 'кешбэк' in detail.lower() else 'Подарки'
+            add(text(title),kind,detail)
+    elif key=='ramen':
         for board in s.select('.t396__artboard'):
             if 'АКЦИ' not in text(board) and 'РАМЕН ЗА КОСПЛЕЙ' not in text(board):continue
             atoms=board.select('.tn-atom')
@@ -79,7 +89,7 @@ def refresh(old):
         if previous and time.time()-previous[0]['checked']<3600:return previous
         try:
             rows=parse(key,get(sources[key][1]))
-            if not rows:raise ValueError('offer section missing')
+            if not rows and key!='ramenclub':raise ValueError('offer section missing')
             return rows
         except Exception as exc:
             print('Deals',key,type(exc).__name__)
