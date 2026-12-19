@@ -1,6 +1,6 @@
 import json, shutil, os
 import server as s
-import clubs, formats, bars
+import clubs, formats, bars, deals
 from pathlib import Path
 
 seed=Path('initial.json')
@@ -21,6 +21,7 @@ except Exception as exc:
 extra=json.loads(Path('extra.json').read_text('utf8'))['places']
 if len(data['places'])==12:data['places'].extend(extra)
 previous_bars=data.pop('bars',[]) or bars.group(json.loads(Path('bars-seed.json').read_text('utf8')))
+previous_deals=data.get('deals') or json.loads(Path('deals-seed.json').read_text('utf8'))
 saved=data['places'][12:]
 data['places']=data['places'][:12]
 if os.getenv('GITHUB_EVENT_NAME')!='push':
@@ -48,6 +49,10 @@ clubs.update(data)
 for v in data['places']:
     for row in v['rows']:formats.labels(row)
 data['bars']=bars.update(previous_bars)
+data['deals']=deals.refresh(previous_deals)
+data['bars'].append(dict(name='Mitzva Bar · Мицва Бар',url='https://mitzva.bar/',metro='Новокузнецкая, Третьяковская',
+                         zones='CO',rows=[],info='Пятницкая, 3/4с1 · м. Новокузнецкая, Третьяковская · предложения в разделе «Акции»'))
+print('Deals',len(data['deals']))
 assert any(v['rows'] for v in data['places'])
 for v in data['places']:
     print(v['name'],len(v['rows']), 'cached' if v.get('error') else 'ok')
