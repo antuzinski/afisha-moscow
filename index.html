@@ -10,7 +10,8 @@ main{max-width:1360px}#list{display:grid;grid-template-columns:repeat(auto-fill,
 <footer>Время московское · Автоматическое обновление <button id="reset">Сбросить фильтры</button></footer></main>
 <script>
 const $=id=>document.getElementById(id), modes=['Ближайшие','Сегодня','Завтра','Выходные','Публикации','Все места'],colors=['#aa432c','#aa432c','#aa432c','#ba7817','#484a94','#687343','#96486d','#24736d','#895e35','#695d9b','#385891','#825030']
-let data,mode=0
+const defaultMode=1 // Сегодня
+let data,mode=defaultMode
 const chosen=new Set()
 const rules=[
  ['Выставки',/выставк|инсталляци/],
@@ -51,7 +52,8 @@ function groupSessions(rows){
   const slots=groups.get(key).slots
   if(!slots.some(x=>x.h===r.h&&x.end===r.end))slots.push(r)
  }
- return [...groups.values()]
+ const priority=r=>Number(r.name==='ГЭС-2')
+ return [...groups.values()].sort((a,b)=>a.day.localeCompare(b.day)||priority(a)-priority(b)||a.h.localeCompare(b.h))
 }
 function card(r){
  const multiple=r.slots?.length>1
@@ -111,7 +113,7 @@ function render(){
 }
 $('tabs').onclick=e=>{if(e.target.dataset.i===undefined)return;mode=+e.target.dataset.i;$('day').value='';if(mode===5)$('venue').value=-1;render()}
 $('day').onchange=()=>{mode=0;render()};$('venue').onchange=$('query').oninput=render
-$('reset').onclick=()=>{chosen.clear();mode=0;$('venue').value=-1;$('query').value=$('day').value='';render()}
+$('reset').onclick=()=>{chosen.clear();mode=defaultMode;$('venue').value=-1;$('query').value=$('day').value='';render()}
 async function update(){
  try{const next=await(await fetch('./events.json',{cache:'no-cache'})).json();if(!next.places)throw Error()
  if(!data)next.places.forEach((v,i)=>$('venue').add(new Option(v.name,i)))
