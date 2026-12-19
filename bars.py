@@ -9,7 +9,7 @@ SOURCES = {
     'esc':'escobar.moscow/events/', 'tons':'www.16tons.ru/',
     'alibi':'xn--80abb1abhhc3e.xn--p1ai/', 'jazz':'kozlovclub.ru/',
     'liberty':'clubliberty.ru/', 'squiz':'squiz.ru/schedule',
-    'ruda':'rudagames.com/moskva/schedule', 'pilot':'t.me/s/jao_da_official',
+    'ruda':'rudagames.com/moskva/schedule', 'pilot':'jao-da.ru/afisha',
     'orbita':'t.me/s/orbita_yauza', 'stand':'www.standupstore.ru/',
     'bingo':'ssmarty.com/muzykalnoe_bingo',
 }
@@ -56,7 +56,7 @@ def price(label):
 
 def parse(key,raw,today):
     url='https://'+SOURCES[key]
-    s=BeautifulSoup(raw,'html.parser')
+    s=BeautifulSoup(raw,'html.parser') if key!='pilot' else None
     out=[]
     def add(place,d,h,title,kind='Концерты',detail='',link='',photo='',cost=None,note=''):
         if not d or not 0<=(d-today).days<=62 or not re.fullmatch(r'(?:[01]\d|2[0-3]):[0-5]\d',h):return
@@ -167,28 +167,42 @@ def parse(key,raw,today):
             d=calendar_day(f[1],today)
             if not d or ['понедельник','вторник','среда','четверг','пятница','суббота','воскресенье'][d.weekday()] not in f[1].lower():continue
             add(place,d,text(a.select_one('.event-card__game-time'))[:5],f[0],'Игры',text(a),photo=picture(a),note='Билеты на сайте организатора')
-    elif key in ('pilot','orbita'):
+    elif key=='pilot':
+        for event in json.loads(raw)['products']:
+            meta=BeautifulSoup(event.get('descr') or '','html.parser')
+            lines=list(meta.stripped_strings)
+            clock=re.search(r'(\d{1,2}:\d\d)',text(meta))
+            if not lines or not clock:continue
+            d=calendar_day(lines[0],today)
+            article=BeautifulSoup(event.get('text') or '','html.parser')
+            paragraphs=[clean(x) for x in article.stripped_strings if not x.startswith('http')]
+            detail='\n'.join(paragraphs)
+            scene=lines[1] if len(lines)>1 else ''
+            fee=' '.join(lines[2:])
+            free='свободн' in fee.lower()
+            note=' · '.join(filter(None,[scene,'Вход свободный' if free else fee]))
+            gallery=json.loads(event.get('gallery') or '[]')
+            photo=gallery[0]['img'] if gallery else ''
+            title=text(BeautifulSoup(event['title'],'html.parser'))
+            if not detail:detail='Клуб пока не опубликовал описание программы.'
+            elif len(detail)<100 and len(paragraphs)>1:detail=' · '.join(paragraphs)
+            before=len(out)
+            add('Китайский лётчик Джао Да',d,clock[1].zfill(5),title,
+                detail=detail,photo=photo,link=event['url'],cost=0 if free else price(fee),note=note)
+            if len(out)>before:out[-1]['detail']=detail
+    elif key=='orbita':
         for a in s.select('[data-post] .tgme_widget_message_text'):
             post=a.find_parent(attrs={'data-post':True})
             stamp=post.select_one('time[datetime]')
             if not stamp or (today-datetime.fromisoformat(stamp['datetime']).date()).days>21:continue
             link='https://t.me/'+post['data-post']
             img=media.telegram_picture(a)
-            if key=='pilot' and 'Афиша на неделю' in text(a):
-                for block in text(a).split('✈')[1:]:
-                    m=re.search(r'(\d\d)\.(\d\d)',block)
-                    if not m:continue
-                    d=calendar_day(m[1]+' '+months[int(m[2])-1],today)
-                    for h,title in re.findall(r'(\d\d:\d\d)\s+(.+?)(?= \d\d:\d\d|📱|📍|$)',block):
-                        if h=='00:00':d=d+timedelta(days=1)
-                        add('Китайский лётчик Джао Да',d,h,title,detail='Лубянский проезд, 25с1 · '+title,link=link,photo=img)
-            if key=='orbita':
-                m=re.search(r'(\d\d)/(\d\d)\s*\|\s*(\d\d:\d\d)',text(a))
-                if not m:continue
-                title=next((x for x in a.stripped_strings if len(x)>10),text(a))
-                if 'FLOW' in text(a):title='Room: Feel the Flow'
-                add('Орбита',calendar_day(m[1]+' '+months[int(m[2])-1],today),m[3],
-                    re.sub(r'^.*?\d\d/\d\d\s*—\s*','',title)[:75],'Вечеринки',text(a),link,img)
+            m=re.search(r'(\d\d)/(\d\d)\s*\|\s*(\d\d:\d\d)',text(a))
+            if not m:continue
+            title=next((x for x in a.stripped_strings if len(x)>10),text(a))
+            if 'FLOW' in text(a):title='Room: Feel the Flow'
+            add('Орбита',calendar_day(m[1]+' '+months[int(m[2])-1],today),m[3],
+                re.sub(r'^.*?\d\d/\d\d\s*—\s*','',title)[:75],'Вечеринки',text(a),link,img)
     return list({(x['place'],x['day'],x['h'],x['title'].casefold()):x for x in out}.values())
 
 
@@ -197,16 +211,23 @@ def update(previous):
     def fetch(key):
         try:
             url='https://'+SOURCES[key]
+            if key=='pilot':
+                url='https://store.tildaapi.com/api/getproductslist/?storepartuid=619959128002&size=100'
             try:raw=get(url)
             except Exception:
                 time.sleep(1)
                 raw=get(url)
             rows=parse(key,raw,today)
+            if key=='pilot' and not rows:raise ValueError('Empty club calendar')
             print('Bars',key,len(rows),flush=True)
             return rows
         except Exception as exc:
             print('Bars',key,type(exc).__name__,flush=True)
-            return [dict(row,cached=True) for v in previous for row in v['rows']
+            if key=='pilot' and not any(v['name']=='Китайский лётчик Джао Да' and v['url'].startswith('https://jao-da.ru/') for v in previous):
+                from pathlib import Path
+                previous_rows=json.loads(Path('bars-seed.json').read_text('utf8'))
+            else:previous_rows=[row for v in previous for row in v['rows']]
+            return [dict(row,cached=True) for row in previous_rows
                     if row['source']==key and row['day']>=str(today)]
     with ThreadPoolExecutor(5) as pool:
         rows=[row for batch in pool.map(fetch,SOURCES) for row in batch]
