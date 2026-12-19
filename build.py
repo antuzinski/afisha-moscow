@@ -1,4 +1,4 @@
-import json, shutil, os
+﻿import json, shutil, os
 import server as s
 from pathlib import Path
 
@@ -7,15 +7,15 @@ out=Path('public')
 out.mkdir(exist_ok=True)
 shutil.copyfile('index.html',out/'index.html')
 data=json.loads(seed.read_text('utf8'))
+try:
+    r=s.requests.get('https://antuzinski.github.io/afisha-moscow/events.json',timeout=20)
+    r.raise_for_status()
+    previous=r.json()
+    if len(previous['places'])==len(s.venues):
+        data=previous
+except Exception as exc:
+    print('Previous snapshot unavailable:',type(exc).__name__)
 if os.getenv('GITHUB_EVENT_NAME')!='push':
-    try:
-        r=s.requests.get('https://antuzinski.github.io/afisha-moscow/events.json',timeout=20)
-        r.raise_for_status()
-        previous=r.json()
-        if len(previous['places'])==len(s.venues):
-            data=previous
-    except Exception as exc:
-        print('Previous snapshot unavailable:',type(exc).__name__)
     s.cache.write_text(json.dumps(data),'utf8')
     s.media.folder.mkdir(exist_ok=True)
     for row in data['places'][7]['rows']:
