@@ -1,0 +1,41 @@
+import json, shutil, os
+import server as s
+from pathlib import Path
+
+seed=Path('initial.json')
+out=Path('public')
+out.mkdir(exist_ok=True)
+shutil.copyfile('index.html',out/'index.html')
+data=json.loads(seed.read_text('utf8'))
+if os.getenv('GITHUB_EVENT_NAME')!='push':
+    try:
+        r=s.requests.get('https://antuzinski.github.io/afisha-moscow/events.json',timeout=20)
+        r.raise_for_status()
+        previous=r.json()
+        if len(previous['places'])==len(s.venues):
+            data=previous
+    except Exception as exc:
+        print('Previous snapshot unavailable:',type(exc).__name__)
+    s.cache.write_text(json.dumps(data),'utf8')
+    s.media.folder.mkdir(exist_ok=True)
+    for row in data['places'][7]['rows']:
+        if row.get('detail'):
+            path=s.media.folder/(s.media.hashlib.sha256(row['link'].encode()).hexdigest()+'.txt')
+            path.write_text(row['detail'],'utf8')
+            os.utime(path,(data.get('detailStamp',0),)*2)
+    fresh=s.refresh()
+    for old,new in zip(data['places'],fresh['places']):
+        if old['rows'] and not new['rows']:
+            new.update(old,error=True)
+    s.warm(fresh)
+    for i in [3,10]:
+        for row in fresh['places'][i]['rows']:
+            row['detail']=s.media.description(row['link'],s.get) or row.get('detail','')
+    fresh['detailStamp']=data.get('detailStamp',0)
+    if s.time.time()-fresh['detailStamp']>=86400:
+        fresh['detailStamp']=s.time.time()
+    data=s.serve_data(fresh)
+assert any(v['rows'] for v in data['places'])
+for v in data['places']:
+    print(v['name'],len(v['rows']), 'cached' if v.get('error') else 'ok')
+(out/'events.json').write_text(json.dumps(data,ensure_ascii=False),'utf8')
