@@ -1,6 +1,6 @@
 import json, shutil, os
 import server as s
-import clubs, formats
+import clubs, formats, bars
 from pathlib import Path
 
 seed=Path('initial.json')
@@ -20,6 +20,7 @@ except Exception as exc:
     print('Previous snapshot unavailable:',type(exc).__name__)
 extra=json.loads(Path('extra.json').read_text('utf8'))['places']
 if len(data['places'])==12:data['places'].extend(extra)
+previous_bars=data.pop('bars',[]) or bars.group(json.loads(Path('bars-seed.json').read_text('utf8')))
 saved=data['places'][12:]
 data['places']=data['places'][:12]
 if os.getenv('GITHUB_EVENT_NAME')!='push':
@@ -46,6 +47,7 @@ data['places'].extend(saved)
 clubs.update(data)
 for v in data['places']:
     for row in v['rows']:formats.labels(row)
+data['bars']=bars.update(previous_bars)
 assert any(v['rows'] for v in data['places'])
 for v in data['places']:
     print(v['name'],len(v['rows']), 'cached' if v.get('error') else 'ok')

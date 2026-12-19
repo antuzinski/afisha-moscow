@@ -1,17 +1,39 @@
 <!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Променад · Москва</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f8f5ed;color:#26251f;font:16px Arial,sans-serif}main{max-width:1120px;margin:auto;padding:28px 5% 80px}header,.bar,nav,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{font-weight:bold;font-size:13px;letter-spacing:2px;text-transform:uppercase;border-bottom:1px solid;padding-bottom:15px}#state{letter-spacing:0;text-transform:none;font-weight:400;color:#59594f}.hero{display:flex;align-items:center;justify-content:space-between;padding:32px 0}h1,h2{font-family:Georgia,serif;font-weight:400;margin:0}h1{font-size:clamp(44px,8vw,95px);letter-spacing:-.06em;line-height:1}h1 i{color:#a73524}svg{width:15%;max-width:132px;color:#a73524;transform:rotate(12deg)}button,input,select{font:inherit;color:inherit;background:transparent;border:1px solid #c9c5b9;padding:11px 15px;border-radius:9px;min-width:0}button,select{cursor:pointer}button:hover,a:hover{color:#a73524}button.active{background:#292c23;color:white;border-color:#292c23}nav{justify-content:flex-start;gap:7px}nav button{border-radius:24px;font-size:14px}.bar{margin:16px 0}.bar>*{flex:1}a{text-decoration:none;color:inherit}small,p,footer{color:#68665b;line-height:1.55;font-size:14px}h2{font-size:30px;margin:32px 0 10px;color:#923323}.row{display:grid;grid-template-columns:125px 1fr 215px 24px;align-items:center;gap:16px;padding:19px 0;border-top:1px solid #d5d0c3}.row:hover{background:#f2ecdf}.title{font:22px/1.2 Georgia;overflow-wrap:anywhere}.place{font-size:14px;line-height:1.45}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:8px}b{font-variant-numeric:tabular-nums}small{display:block}.arrow{font-size:22px}.source{display:block;border-top:1px solid #d5d0c3;padding:16px 0;line-height:1.5}footer{margin-top:42px;border-top:1px solid;padding-top:16px}#hint{color:#933426}#count{margin:20px 0} @media(max-width:720px){.row{grid-template-columns:65px 1fr 16px;gap:6px 10px}.place{grid-area:2/2}.title{font-size:19px}.bar>*{flex-basis:100%}nav button{padding:9px 11px}.row b small{font-size:12px}.hero{padding:26px 0}header{gap:7px}svg{width:17%}}
-main{max-width:1360px}#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,315px),1fr));gap:22px;align-items:start}#list>:not(article){grid-column:1/-1}article{background:#fffdf8;border:1px solid #ded9cc;border-radius:17px;overflow:hidden}.picture{position:relative;aspect-ratio:1.75;background:#e6dfce;display:grid;place-items:center;color:#736c5c}.picture img{position:absolute;width:100%;height:100%;object-fit:cover;inset:0}.picture b,.picture small{position:absolute;left:13px;top:13px;padding:7px 11px;border-radius:8px;background:#fffdf8;color:#292c23;font-size:15px}.picture small{left:auto;top:auto;bottom:10px;right:10px;font-size:12px;padding:4px 8px}.body{padding:20px}.body h3{margin:12px 0 8px;font:normal 25px/1.12 Georgia,serif;overflow-wrap:anywhere}.copy p{color:#46463d;margin:0 0 10px;white-space:pre-line;overflow-wrap:anywhere;font-size:15px}.copy button{border:0;padding:4px 0 12px;color:#963521;font-size:14px}.body a{display:block;border-top:1px solid #e4dfd5;padding-top:13px;margin-top:14px;font-size:14px;font-weight:bold}.place{color:#605945}#types{display:flex;flex-wrap:wrap;gap:6px;margin:18px 0 24px}#types button{font-size:14px;border:1px solid #d5ccbd;border-radius:20px;padding:8px 13px}#types button.active{background:#953625;border-color:#953625}#types[hidden]{display:none}.kind{font-size:13px;color:#963521;margin-top:8px}.slots{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}.body .slots a{margin:0;padding:6px 9px;border:1px solid #d5ccbd;border-radius:7px;font-size:13px;font-variant-numeric:tabular-nums}.slots a:hover{border-color:#953625}</style>
+main{max-width:1360px}#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,315px),1fr));gap:22px;align-items:start}#list>:not(article){grid-column:1/-1}article{background:#fffdf8;border:1px solid #ded9cc;border-radius:17px;overflow:hidden}.picture{position:relative;aspect-ratio:1.75;background:#e6dfce;display:grid;place-items:center;color:#736c5c}.picture img{position:absolute;width:100%;height:100%;object-fit:cover;inset:0}.picture b,.picture small{position:absolute;left:13px;top:13px;padding:7px 11px;border-radius:8px;background:#fffdf8;color:#292c23;font-size:15px}.picture small{left:auto;top:auto;bottom:10px;right:10px;font-size:12px;padding:4px 8px}.body{padding:20px}.body h3{margin:12px 0 8px;font:normal 25px/1.12 Georgia,serif;overflow-wrap:anywhere}.copy p{color:#46463d;margin:0 0 10px;white-space:pre-line;overflow-wrap:anywhere;font-size:15px}.copy button{border:0;padding:4px 0 12px;color:#963521;font-size:14px}.body a{display:block;border-top:1px solid #e4dfd5;padding-top:13px;margin-top:14px;font-size:14px;font-weight:bold}.place{color:#605945}#types{display:flex;flex-wrap:wrap;gap:6px;margin:18px 0 24px}#types button{font-size:14px;border:1px solid #d5ccbd;border-radius:20px;padding:8px 13px}#types button.active{background:#953625;border-color:#953625}#types[hidden]{display:none}.kind{font-size:13px;color:#963521;margin-top:8px}.slots{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}.body .slots a{margin:0;padding:6px 9px;border:1px solid #d5ccbd;border-radius:7px;font-size:13px;font-variant-numeric:tabular-nums}.slots a:hover{border-color:#953625}#sections{display:flex;gap:6px;border-bottom:1px solid #c9c5b9;margin:0 0 20px}#sections a{padding:10px 15px 13px;font-size:18px;border-bottom:3px solid transparent}#sections [aria-current=page]{border-color:#a73524;color:#98301f;font-weight:bold}#barfilters{display:flex;gap:8px;flex-wrap:wrap}#barfilters[hidden]{display:none}#barfilters>*{flex:1 1 152px}#theme[aria-pressed=true]{background:#73362e;color:white}.metro{display:block;color:#625844;margin-top:6px;font-size:14px}.picture .missing{font:italic 24px Georgia;color:#624c41;text-align:center;padding:12px}.picture img{z-index:1}.picture b,.picture small{z-index:2}@media(max-width:550px){#sections a{font-size:16px;padding:10px}#barfilters>*{flex:1 1 130px}}</style>
 <main><header>Москва &nbsp; / &nbsp; Афиша <span id="state">Загружаю расписание…</span></header>
 <div class="hero"><div><h1>Променад</h1><p>Встречи, игры и выставки с утра до ночи</p></div>
 <svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="3"><circle cx="60" cy="60" r="55"/><circle cx="60" cy="60" r="46" stroke-dasharray="2 22.086" stroke-width="9"/><path d="M60 91V60L92 38" stroke-width="5"/><path d="M23 51L72 63"/><circle cx="60" cy="60" r="5" fill="currentColor"/></svg></div>
+<div id="sections"><a id="general" href="#events">Афиша</a><a id="pubs" href="#bars">Бары и пабы</a></div>
 <nav id="tabs"></nav><div class="bar"><select id="venue" aria-label="Место"><option value="-1">Все места</option></select><input id="query" type="search" placeholder="Найти событие" aria-label="Поиск"><input id="day" type="date" aria-label="Дата"></div>
+<div hidden id="barfilters">
+<select id="zone" aria-label="Район или линия метро"><option value="">Все районы</option><option value="C">Центр</option><option value="R">Кольцевая</option><option value="O">Оранжевая ветка</option></select>
+<select id="price" aria-label="Стоимость"><option value="">Любая цена</option><option value="0">Бесплатно</option><option value="500">До 500 ₽</option><option value="1000">До 1 000 ₽</option></select>
+<button id="theme" aria-pressed="false">Фэнтези и фантастика</button></div>
 <div id="types" role="group" aria-label="Тип события"></div><div id="hint"></div><p id="count"></p><section id="list"></section>
 <footer>Время московское · Автоматическое обновление <button id="reset">Сбросить фильтры</button></footer></main>
 <script>
 const $=id=>document.getElementById(id), modes=['Ближайшие','Сегодня','Завтра','Выходные','Публикации','Все места'],colors=['#aa432c','#aa432c','#aa432c','#ba7817','#484a94','#687343','#96486d','#24736d','#895e35','#695d9b','#385891','#825030','#597351','#b84c29','#885782','#446e90','#307a63','#6f6542']
 const defaultMode=1 // Сегодня
-let data,mode=defaultMode
+let data,allData,mode=defaultMode,bars=false,themed=false
+const pubTypes=['Все типы','Игры','Квизы','Встречи','Караоке','Стендап','Вечеринки','Концерты','Театр']
+function sectionChanged(){
+ if(!allData)return
+ bars=location.hash==='#bars'
+ data={places:bars?allData.bars:allData.places}
+ $('general').setAttribute('aria-current',bars?'false':'page')
+ $('pubs').setAttribute('aria-current',bars?'page':'false')
+ const prev=$('venue').selectedOptions[0]?.text
+ $('venue').replaceChildren(new Option(bars?'Все бары':'Все места','-1'))
+ data.places.forEach((v,i)=>$('venue').add(new Option(v.name,i)))
+ const index=data.places.findIndex(v=>v.name===prev)
+ $('venue').value=String(index)
+ render()
+}
+window.onhashchange=()=>{clearFilters();sectionChanged()}
+$('zone').onchange=$('price').onchange=()=>render()
+$('theme').onclick=()=>{themed=!themed;if(themed&&mode===1)mode=0;render()}
 const chosen=new Set()
 const rules=[
  ['Выставки',/выставк|инсталляци/],
@@ -55,7 +77,7 @@ function groupSessions(rows){
   const slots=groups.get(key).slots
   if(!slots.some(x=>x.h===r.h&&x.end===r.end))slots.push(r)
  }
- const priority=r=>Number(r.name==='ГЭС-2')
+ const priority=r=>bars?pubTypes.indexOf(r.kind)*2+Number(!r.theme):Number(r.name==='ГЭС-2')
  return [...groups.values()].sort((a,b)=>a.day.localeCompare(b.day)||priority(a)-priority(b)||a.h.localeCompare(b.h))
 }
 function card(r){
@@ -63,7 +85,7 @@ function card(r){
  const slots=multiple?'<div class="slots">'+r.slots.map(x=>'<a target="_blank" rel="noopener" href="'+esc(x.link)+'">'+x.h+(x.end?'–'+x.end:'')+'</a>').join('')+'</div>':''
  const key=esc(r.link+'|'+(r.day||'')+r.h)
  const pic=r.photo?.startsWith('https://')?'<img loading="lazy" decoding="async" referrerpolicy="no-referrer" src="'+esc(r.photo)+'" alt="" onerror="this.remove()">':''
- return '<article data-link="'+esc(r.link)+'" data-key="'+key+'" data-id="'+r.i+'"><div class="picture"><span>Нет фото</span>'+pic+(pic&&r.room?'<small>Фото места</small>':'')+(multiple?'<b>Сеансы · '+r.slots.length+'</b>':r.h?'<b>'+r.h+(r.end?' – '+r.end:'')+'</b>':'')+'</div><div class="body"><div class="place"><span class="dot" style="background:'+colors[r.i]+'"></span>'+esc(data.places[r.i].name)+'</div>'+(r.kinds?'<div class="kind">'+r.kinds.join(' · ')+'</div>':'')+'<h3>'+esc(r.title)+'</h3>'+slots+'<div class="copy"></div><small>'+esc(r.note||'')+'</small><a target="_blank" rel="noopener" href="'+esc(r.link)+'">У организатора ↗</a></div></article>'
+ return '<article data-link="'+esc(r.link)+'" data-key="'+key+'" data-id="'+r.i+'"><div class="picture"><span class="missing">'+esc(data.places[r.i].name)+'</span>'+pic+(pic&&r.room?'<small>Фото места</small>':'')+(multiple?'<b>Сеансы · '+r.slots.length+'</b>':r.h?'<b>'+r.h+(r.end?' – '+r.end:'')+'</b>':'')+'</div><div class="body"><div class="place"><span class="dot" style="background:'+colors[r.i%colors.length]+'"></span>'+esc(data.places[r.i].name)+(bars?'<span class="metro">м. '+esc(data.places[r.i].metro)+'</span>':'')+'</div>'+(r.kinds?'<div class="kind">'+r.kinds.join(' · ')+'</div>':'')+'<h3>'+esc(r.title)+'</h3>'+slots+'<div class="copy"></div><small>'+esc((r.cached?'Сохранённая копия · ':'')+(r.note||(bars?'Цена не указана':'')))+'</small><a target="_blank" rel="noopener" href="'+esc(r.link)+'">У организатора ↗</a></div></article>'
 }
 function describe(el,text){
  const box=el.querySelector('.copy'),key=el.dataset.key
@@ -83,25 +105,30 @@ function render(){
  const weekends=[dateKey(sat),dateKey(new Date(+sat+ms))]
  const id=+$('venue').value,q=$('query').value.toLowerCase().trim(),day=$('day').value
  $('day').min=today
- $('tabs').innerHTML=modes.map((s,i)=>'<button data-i="'+i+'" class="'+(i===mode?'active':'')+'">'+s+'</button>').join('')
+ $('tabs').innerHTML=modes.map((s,i)=>bars&&i===4?'':'<button data-i="'+i+'" class="'+(i===mode?'active':'')+'">'+s+'</button>').join('')
  $('types').hidden=mode>=4
- $('types').innerHTML=types.map((name,i)=>{
+ $('barfilters').hidden=!bars
+ $('theme').setAttribute('aria-pressed',String(themed))
+ $('price').disabled=mode===5
+ $('types').innerHTML=(bars?pubTypes:types).map((name,i)=>{
  const active=i?chosen.has(name):!chosen.size
  return '<button data-type="'+name+'" aria-pressed="'+active+'" class="'+(active?'active':'')+'">'+name+'</button>'
  }).join('')
  let rows=[],out='',last='',errors=[]
  data.places.forEach((v,i)=>{
  if(id!==-1&&i!==id)return
+ if(bars&&(themed&&!v.theme||!v.zones.includes($('zone').value)))return
  if(v.error)errors.push(v.name+(v.failed?.length?' ('+v.failed.map(d=>d.slice(8)+'.'+d.slice(5,7)).join(', ')+')':''))
  const source=(title,url,note)=>'<a class="source" href="'+esc(url)+'" target="_blank" rel="noopener">'+esc(title)+' ↗<small>'+esc(note)+'</small></a>'
  if(mode===5||id===i)out+=source(v.name,v.url,v.info?v.info:i===9?'Третьяковская галерея · Кадашёвская наб., 12 · часы работы без афиши':v.error?'Сбой обновления':i===7?'Календарь на неделю':i===3||i===8?'Регулярные клубы':v.url.split('/')[2])
  if(mode===4)(v.news||[]).forEach(n=>{if(n.title.toLowerCase().includes(q))out+=card({...n,i,h:'',title:n.title})})
  for(const r of v.rows){
+ if(bars&&$('price').value!==''&&(r.cost==null||r.cost>Number($('price').value)))continue
  if(r.day<today||r.day===today&&(r.end||r.h)<clock)continue
  if(day&&r.day!==day||mode===1&&r.day!==today||mode===2&&r.day!==tomorrow||mode===3&&!weekends.includes(r.day))continue
- if(!(r.title+' '+v.name).toLowerCase().includes(q))continue
- const kinds=categories({...r,i});if(chosen.size&&!kinds.some(k=>chosen.has(k)))continue
- rows.push({...r,i,name:v.name,kinds})}
+ if(!(r.title+' '+v.name+' '+(v.metro||'')).toLowerCase().includes(q))continue
+ const kinds=bars?[r.kind]:categories({...r,i});if(chosen.size&&!kinds.some(k=>chosen.has(k)))continue
+ rows.push({...r,i,name:v.name,kinds,theme:v.theme})}
  })
  $('hint').textContent=errors.length?'Не удалось обновить данные · '+errors.join(', ')+'. Сохранённые события могут устареть.':''
  if(mode<4)rows=groupSessions(rows)
@@ -110,17 +137,19 @@ function render(){
  if(last!==r.day){last=r.day;out+='<h2>'+(last===today?'Сегодня, ':last===tomorrow?'Завтра, ':'')+new Date(last+'T12:00Z').toLocaleDateString('ru',{day:'numeric',month:'long',weekday:'short',timeZone:'UTC'})+'</h2>'}
  out+=card(r)
  }
+ if(bars&&mode<4&&themed&&!rows.length&&mode===1)$('count').textContent='Сегодня новых сеансов нет. Выберите «Ближайшие», чтобы посмотреть следующие встречи.'
  $('list').innerHTML=out+((mode<4&&!rows.length)||!out?'<p>Совпадений нет. Попробуйте другую дату или откройте «Все места».</p>':'')
  hydrate()
  $('day').disabled=mode>=4;$('query').disabled=mode===5
 }
 $('tabs').onclick=e=>{if(e.target.dataset.i===undefined)return;mode=+e.target.dataset.i;$('day').value='';if(mode===5)$('venue').value=-1;render()}
 $('day').onchange=()=>{mode=0;render()};$('venue').onchange=$('query').oninput=render
-$('reset').onclick=()=>{chosen.clear();mode=defaultMode;$('venue').value=-1;$('query').value=$('day').value='';render()}
+function clearFilters(){themed=false;$('price').value=$('zone').value='';chosen.clear();mode=defaultMode;$('venue').value=-1;$('query').value=$('day').value=''}
+$('reset').onclick=()=>{clearFilters();render()}
 async function update(){
  try{const next=await(await fetch('./events.json',{cache:'no-cache'})).json();if(!next.places)throw Error()
- if(!data)next.places.forEach((v,i)=>$('venue').add(new Option(v.name,i)))
- if(next.updating)setTimeout(update,10000);data=next;$('state').textContent='Проверено '+new Date(data.stamp*1000).toLocaleString('ru',{timeZone:'Europe/Moscow',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})+' мск';render()
+ if(!Array.isArray(next.bars))next.bars=[]
+ if(next.updating)setTimeout(update,10000);allData=next;$('state').textContent='Проверено '+new Date(next.stamp*1000).toLocaleString('ru',{timeZone:'Europe/Moscow',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})+' мск';sectionChanged()
  }catch{$('state').textContent='Не удалось загрузить афишу. Обновите страницу.'}}
 update();setInterval(update,900000);setInterval(()=>{if(!expanded.size)render()},60000);document.onvisibilitychange=()=>{if(!document.hidden)update()}
 </script></html>
