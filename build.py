@@ -1,20 +1,27 @@
-﻿import json, shutil, os
+import json, shutil, os
 import server as s
+import clubs, formats
 from pathlib import Path
 
 seed=Path('initial.json')
 out=Path('public')
 out.mkdir(exist_ok=True)
+if any(f.name not in ('index.html','events.json') for f in out.iterdir()):
+    raise RuntimeError('Unexpected files in publication directory')
 shutil.copyfile('index.html',out/'index.html')
 data=json.loads(seed.read_text('utf8'))
 try:
     r=s.requests.get('https://antuzinski.github.io/afisha-moscow/events.json',timeout=20)
     r.raise_for_status()
     previous=r.json()
-    if len(previous['places'])==len(s.venues):
+    if len(previous['places'])>=len(s.venues):
         data=previous
 except Exception as exc:
     print('Previous snapshot unavailable:',type(exc).__name__)
+extra=json.loads(Path('extra.json').read_text('utf8'))['places']
+if len(data['places'])==12:data['places'].extend(extra)
+saved=data['places'][12:]
+data['places']=data['places'][:12]
 if os.getenv('GITHUB_EVENT_NAME')!='push':
     s.cache.write_text(json.dumps(data),'utf8')
     s.media.folder.mkdir(exist_ok=True)
@@ -35,6 +42,10 @@ if os.getenv('GITHUB_EVENT_NAME')!='push':
     if s.time.time()-fresh['detailStamp']>=86400:
         fresh['detailStamp']=s.time.time()
     data=s.serve_data(fresh)
+data['places'].extend(saved)
+clubs.update(data)
+for v in data['places']:
+    for row in v['rows']:formats.labels(row)
 assert any(v['rows'] for v in data['places'])
 for v in data['places']:
     print(v['name'],len(v['rows']), 'cached' if v.get('error') else 'ok')
